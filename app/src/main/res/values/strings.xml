@@ -24,5 +24,6 @@
     <string name="tanya">Apakah anda yakin menghapus ini ?</string>
     <string name="loading">Loading..</string>
     <string name="gagal">Gagal Loading</string>
+    <string name="loading_failed">Gagal Loading</string>
     <string name="retry">Retry</string>
 </resources>
