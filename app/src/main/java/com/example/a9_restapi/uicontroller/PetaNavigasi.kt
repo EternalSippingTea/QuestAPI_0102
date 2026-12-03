@@ -3,14 +3,19 @@ package com.example.a9_restapi.uicontroller
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.a9_restapi.uicontroller.route.DestinasiDetail
+import com.example.a9_restapi.uicontroller.route.DestinasiEdit
 import com.example.a9_restapi.uicontroller.route.DestinasiEntry
 import com.example.a9_restapi.uicontroller.route.DestinasiHome
-import com.example.a9_restapi.view.HomeScreen
+import com.example.a9_restapi.view.DetailSiswaScreen
+import com.example.a9_restapi.view.EditSiswaScreen
 import com.example.a9_restapi.view.EntrySiswaScreen
-
+import com.example.a9_restapi.view.HomeScreen
 
 @Composable
 fun DataSiswaApp(
@@ -32,22 +37,39 @@ fun HostNavigasi(
     ) {
         composable(DestinasiHome.route) {
             HomeScreen(
-                navigateToItemEntry = {
-                    navController.navigate(DestinasiEntry.route)
-                },
-                navigateToItemUpdate = { id ->
-                    // TODO: handle update navigation if needed or pass id
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                navigateToItemUpdate = {
+                    navController.navigate("${DestinasiDetail.route}/$it")
                 }
             )
         }
-
         composable(DestinasiEntry.route) {
             EntrySiswaScreen(
-                navigateBack = {
-                    navController.navigate(DestinasiHome.route) {
-                        popUpTo(DestinasiHome.route) { inclusive = true }
-                    }
-                }
+                navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
+        }
+        composable(
+            route = DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            DetailSiswaScreen(
+                navigateToEditItem = {
+                    navController.navigate("${DestinasiEdit.route}/$it")
+                },
+                navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
+        }
+        composable(
+            route = DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            EditSiswaScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) },
+                onNavigateUp = { navController.navigateUp() }
             )
         }
     }
