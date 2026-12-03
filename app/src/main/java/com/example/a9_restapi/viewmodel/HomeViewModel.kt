@@ -12,19 +12,13 @@ import retrofit2.HttpException
 import java.io.IOException
 
 sealed interface StatusUiSiswa {
-    data class Success(val siswa: List<DataSiswa> = listOf()) :
-        StatusUiSiswa
-
+    data class Success(val siswa: List<DataSiswa> = listOf()) : StatusUiSiswa
     object Error : StatusUiSiswa
     object Loading : StatusUiSiswa
 }
 
-class HomeViewModel(private val repositoryDataSiswa:
-                    RepositoryDataSiswa
-): ViewModel() {
-
-    var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa
-        .Loading)
+class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
+    var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
     init {
@@ -34,14 +28,11 @@ class HomeViewModel(private val repositoryDataSiswa:
     fun loadSiswa() {
         viewModelScope.launch {
             listSiswa = StatusUiSiswa.Loading
-
             listSiswa = try {
                 StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
             } catch (e: IOException) {
-                e.printStackTrace()
                 StatusUiSiswa.Error
             } catch (e: HttpException) {
-                e.printStackTrace()
                 StatusUiSiswa.Error
             } catch (e: Exception) {
                 e.printStackTrace()
